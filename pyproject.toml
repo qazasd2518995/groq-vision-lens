@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visionlens"
+version = "0.1.0"
+description = "Multimodal image understanding (describe/ask/ocr/extract) via Groq Llama-4 vision"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Justin" }]
+keywords = ["multimodal", "vision", "vlm", "ocr", "image-understanding", "groq", "llama-4", "ai"]
+dependencies = [
+    "requests>=2.31",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+visionlens = "visionlens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["visionlens*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
