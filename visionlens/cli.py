@@ -65,7 +65,7 @@ def main(argv: list[str] | None = None) -> None:
                 raise SystemExit("extract needs at least one --field name=description")
             print(json.dumps(lens.extract(args.image, _kv(args.field)), indent=2, ensure_ascii=False))
     except ImageError as exc:
-        print(f"❌ {exc}", file=sys.stderr)
+        print(f"Error: {exc}", file=sys.stderr)
         sys.exit(1)
 
 
